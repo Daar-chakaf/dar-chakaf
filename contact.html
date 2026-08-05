@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Contact — Dar Chakaf</title>
+    <meta name="description" content="Contactez Dar Chakaf — Showroom à Casablanca, devis, renseignements sur nos collections et mobilier sur mesure." />
+
+    <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ================================================================
+           DESIGN SYSTEM — DAR CHAKAF PREMIUM
+           ================================================================ */
+        :root {
+            --bg-void: #0a0908;
+            --bg-base: #0e0c0a;
+            --bg-panel: #15120e;
+            --bg-panel-2: #1c1712;
+            --bg-panel-raised: #221b14;
+            --border-soft: rgba(201, 169, 97, 0.14);
+            --border-strong: rgba(201, 169, 97, 0.32);
+            --gold: #c9a961;
+            --gold-bright: #e6c988;
+            --gold-dim: #8f7440;
+            --ink: #f2ead9;
+            --ink-soft: #cdc3ae;
+            --ink-mute: #8e8471;
+            --ink-faint: #5c5546;
+            --success: #7a9b6e;
+            --danger: #b9634a;
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'Jost', sans-serif;
+            --fs-h1: clamp(2.4rem, 4.6vw, 3.8rem);
+            --gap-sm: 1rem;
+            --gap-md: 2rem;
+            --gap-lg: 4rem;
+            --gap-xl: 7rem;
+            --radius-md: 10px;
+            --radius-lg: 18px;
+            --shadow-soft: 0 20px 60px -20px rgba(0, 0, 0, 0.65);
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --transition: 0.45s var(--ease);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg-base);
+            color: var(--ink);
+            font-family: var(--font-body);
+            font-weight: 300;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            width: 100%;
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0 clamp(1.25rem, 4vw, 3rem);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.7rem 1.8rem;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            transition: var(--transition);
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold) 60%, var(--gold-dim));
+            color: #14110b;
+        }
+        .btn-gold:hover { filter: brightness(1.08); transform: translateY(-2px); }
+        .btn-ghost { border: 1px solid var(--border-strong); color: var(--ink); background: transparent; }
+        .btn-ghost:hover { background: rgba(201, 169, 97, 0.08); border-color: var(--gold); color: var(--gold-bright); }
+
+        .mist-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+            background: var(--bg-void);
+        }
+        .mist-bg::before, .mist-bg::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.35;
+            animation: mistDrift 22s ease-in-out infinite alternate;
+        }
+        .mist-bg::before {
+            width: 46vw; height: 46vw;
+            top: -12vw; left: -10vw;
+            background: radial-gradient(circle, rgba(201, 169, 97, 0.35), transparent 70%);
+        }
+        .mist-bg::after {
+            width: 40vw; height: 40vw;
+            bottom: -14vw; right: -8vw;
+            background: radial-gradient(circle, rgba(140, 110, 60, 0.28), transparent 70%);
+            animation-delay: -9s;
+        }
+        @keyframes mistDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(3vw, 2vw) scale(1.12); }
+        }
+
+        .eyebrow {
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.1rem;
+        }
+        .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+        .eyebrow.centered { justify-content: center; }
+        .eyebrow.centered::before, .eyebrow.centered::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--border-soft);
+            flex-shrink: 0;
+        }
+        .eyebrow.centered::after { content: ''; display: block; }
+
+        .section { padding: var(--gap-xl) 0; position: relative; }
+        .section-head { max-width: 640px; margin-bottom: var(--gap-lg); }
+        .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+        .section-head p { color: var(--ink-mute); margin-top: 1rem; font-size: 1.02rem; line-height: 1.75; }
+
+        .reveal {
+            opacity: 0;
+            transform: perspective(1200px) translateY(48px) translateZ(-60px) rotateX(8deg);
+            transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-origin: 50% 100%;
+            will-change: opacity, transform;
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: perspective(1200px) translateY(0) translateZ(0) rotateX(0deg);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--ink-mute);
+        }
+        .loading-spinner .spinner {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--border-soft);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 0.5rem;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        #site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 900;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+            background: linear-gradient(to bottom, rgba(10, 9, 8, 0.85), transparent);
+        }
+        #site-header.scrolled {
+            padding: 0.9rem 0;
+            background: rgba(10, 9, 8, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--gap-md);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            letter-spacing: 0.04em;
+            color: var(--ink);
+            flex-shrink: 0;
+        }
+        .logo-mark {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            background: var(--bg-panel);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .logo-mark img {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            display: block;
+        }
+        .logo-mark .fallback-text {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--gold);
+            display: none;
+        }
+        .logo-mark img.error ~ .fallback-text { display: block; }
+        .logo-mark img.error { display: none; }
+        .logo:hover .logo-mark { transform: rotate(90deg); border-color: var(--gold-bright); }
+        .logo-text strong { color: var(--gold-bright); font-weight: 600; }
+        .logo-text span {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            letter-spacing: 0.32em;
+            color: var(--ink-mute);
+            text-transform: uppercase;
+            margin-top: -2px;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 2.4rem;
+        }
+        .main-nav a {
+            font-size: 0.82rem;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            position: relative;
+            padding: 0.4rem 0;
+            transition: color 0.3s;
+        }
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 1px;
+            width: 0;
+            background: var(--gold);
+            transition: width 0.35s var(--ease);
+        }
+        .main-nav a:hover, .main-nav a.active { color: var(--gold-bright); }
+        .main-nav a:hover::after, .main-nav a.active::after { width: 100%; }
+
+        .nav-dropdown { position: relative; }
+        .nav-dropdown-panel {
+            position: absolute;
+            top: calc(100% + 1.4rem);
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            width: 620px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 1.6rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.3rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow-soft);
+            pointer-events: none;
+        }
+        .nav-dropdown:hover .nav-dropdown-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+        .nav-dropdown-panel a {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.65rem 0.8rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            text-transform: none;
+            letter-spacing: 0.01em;
+            color: var(--ink-soft);
+        }
+        .nav-dropdown-panel a i { color: var(--gold); width: 16px; font-size: 0.85rem; }
+        .nav-dropdown-panel a:hover { background: rgba(201, 169, 97, 0.08); color: var(--gold-bright); }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+        }
+        .nav-icon-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-soft);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-soft);
+            transition: var(--transition);
+        }
+        .nav-icon-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+        .burger {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-soft);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 4px;
+            background: transparent;
+        }
+        .burger span {
+            width: 16px;
+            height: 1px;
+            background: var(--ink);
+            transition: var(--transition);
+        }
+        .burger.open span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+        .burger.open span:nth-child(2) { opacity: 0; }
+        .burger.open span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: min(360px, 86vw);
+            height: 100vh;
+            background: var(--bg-panel);
+            border-left: 1px solid var(--border-soft);
+            z-index: 950;
+            padding: 6.5rem 2rem 2rem;
+            transition: right 0.5s var(--ease);
+            overflow-y: auto;
+        }
+        .mobile-drawer.open { right: 0; }
+        .mobile-drawer a {
+            display: block;
+            padding: 0.95rem 0;
+            border-bottom: 1px solid var(--border-soft);
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+        .mobile-drawer .sub-link {
+            padding-left: 1rem;
+            font-size: 0.8rem;
+            color: var(--ink-mute);
+            border-bottom: none;
+            text-transform: none;
+        }
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 940;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        .drawer-overlay.open { opacity: 1; visibility: visible; }
+
+        @media (max-width: 900px) {
+            .main-nav, .nav-actions .btn-ghost { display: none; }
+            .burger { display: flex !important; }
+        }
+
+        /* ============================================================
+           PAGE HERO
+           ============================================================ */
+        .page-hero {
+            padding: 12rem 0 4rem;
+            text-align: center;
+            position: relative;
+        }
+        .page-hero h1 {
+            font-size: var(--fs-h1);
+            color: var(--ink);
+        }
+        .page-hero p {
+            color: var(--ink-mute);
+            max-width: 600px;
+            margin: 1rem auto 0;
+            font-size: 1.05rem;
+        }
+        .page-hero .breadcrumb {
+            font-size: 0.78rem;
+            color: var(--ink-faint);
+            margin-top: 0.5rem;
+            letter-spacing: 0.06em;
+        }
+        .page-hero .breadcrumb a { color: var(--gold-dim); transition: var(--transition); }
+        .page-hero .breadcrumb a:hover { color: var(--gold-bright); }
+
+        /* ============================================================
+           CONTACT — 100% API
+           ============================================================ */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--gap-lg);
+            align-items: start;
+        }
+
+        .contact-info-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-lg);
+            padding: 2.6rem;
+        }
+        .contact-row {
+            display: flex;
+            gap: 1.2rem;
+            padding: 1.3rem 0;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .contact-row:last-of-type { border-bottom: none; }
+        .contact-row .ic {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+        }
+        .contact-row h4 {
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 0.35rem;
+        }
+        .contact-row p { font-size: 0.85rem; color: var(--ink-mute); line-height: 1.6; }
+        .contact-row a { color: var(--ink-mute); transition: var(--transition); }
+        .contact-row a:hover { color: var(--gold-bright); }
+
+        .contact-socials {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.8rem;
+        }
+        .contact-socials a {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border-soft);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .contact-socials a:hover { border-color: var(--gold); color: var(--gold-bright); transform: translateY(-3px); }
+
+        .map-embed {
+            margin-top: 1.8rem;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-soft);
+            filter: grayscale(0.4) invert(0.9) contrast(0.85);
+            height: 200px;
+        }
+        .map-embed iframe { width: 100%; height: 100%; border: 0; }
+
+        .contact-form-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-lg);
+            padding: 2.6rem;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+        .field { margin-bottom: 1.3rem; }
+        .field label {
+            display: block;
+            font-size: 0.74rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-mute);
+            margin-bottom: 0.6rem;
+        }
+        .field input, .field textarea, .field select {
+            width: 100%;
+            background: var(--bg-panel-2);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-sm);
+            padding: 0.85rem 1rem;
+            color: var(--ink);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .field input:focus, .field textarea:focus, .field select:focus {
+            border-color: var(--gold);
+            outline: none;
+            background: var(--bg-panel-raised);
+        }
+        .field textarea { resize: vertical; min-height: 120px; }
+        .form-note {
+            font-size: 0.76rem;
+            color: var(--ink-faint);
+            margin-top: 1rem;
+        }
+        .form-success {
+            display: none;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 1.2rem;
+            border: 1px solid var(--success);
+            border-radius: var(--radius-sm);
+            color: var(--success);
+            font-size: 0.85rem;
+            margin-top: 1.2rem;
+        }
+        .form-success.show { display: flex; }
+        .form-error {
+            display: none;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 1.2rem;
+            border: 1px solid var(--danger);
+            border-radius: var(--radius-sm);
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 1.2rem;
+        }
+        .form-error.show { display: flex; }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        footer {
+            background: var(--bg-void);
+            border-top: 1px solid var(--border-soft);
+            padding-top: var(--gap-lg);
+            margin-top: var(--gap-xl);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+            gap: var(--gap-lg);
+            padding-bottom: var(--gap-lg);
+        }
+        .footer-brand p {
+            color: var(--ink-mute);
+            font-size: 0.88rem;
+            line-height: 1.8;
+            margin: 1.4rem 0 1.6rem;
+            max-width: 32ch;
+        }
+        .footer-col h5 {
+            font-size: 0.76rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            margin-bottom: 1.4rem;
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+        .footer-col ul li { margin-bottom: 0.85rem; }
+        .footer-col ul li a {
+            font-size: 0.86rem;
+            color: var(--ink-mute);
+            transition: var(--transition);
+        }
+        .footer-col ul li a:hover { color: var(--gold-bright); padding-left: 4px; }
+        .footer-hours li {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            color: var(--ink-mute);
+            margin-bottom: 0.7rem;
+        }
+        .footer-hours li span:last-child { color: var(--ink-soft); }
+        .footer-bottom {
+            border-top: 1px solid var(--border-soft);
+            padding: 1.6rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-bottom p { font-size: 0.78rem; color: var(--ink-faint); }
+        .footer-bottom-links {
+            display: flex;
+            gap: 1.6rem;
+        }
+        .footer-bottom-links a {
+            font-size: 0.78rem;
+            color: var(--ink-faint);
+            transition: color var(--transition);
+        }
+        .footer-bottom-links a:hover { color: var(--gold-bright); }
+        .contact-socials-footer {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.8rem;
+        }
+        .contact-socials-footer a {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border-soft);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: var(--ink-mute);
+        }
+        .contact-socials-footer a:hover { border-color: var(--gold); color: var(--gold-bright); transform: translateY(-3px); }
+
+        @media (max-width: 1100px) {
+            .contact-layout { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 900px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 600px) {
+            .footer-grid { grid-template-columns: 1fr; gap: 2.4rem; }
+            .page-hero { padding: 8rem 0 2rem; }
+            .contact-info-card, .contact-form-card { padding: 1.5rem; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 400px) {
+            .contact-socials { flex-wrap: wrap; justify-content: center; }
+        }
+
+        .floating-actions {
+            position: fixed;
+            right: 1.6rem;
+            bottom: 1.6rem;
+            z-index: 500;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .fab {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+        .fab-whatsapp {
+            background: #25d366;
+            color: #0c2b17;
+            position: relative;
+        }
+        .fab-whatsapp::before {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            background: rgba(37, 211, 102, 0.35);
+            filter: blur(6px);
+            animation: callPulse 2.2s ease-out infinite;
+            z-index: -1;
+        }
+        @keyframes callPulse {
+            0% { transform: scale(0.85); opacity: 0.7; }
+            70% { transform: scale(1.6); opacity: 0; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+        .fab-whatsapp:hover { transform: scale(1.08); }
+        .fab-top {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-strong);
+            color: var(--gold);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+        .fab-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+        .fab-top:hover { background: var(--gold); color: #14110b; border-color: var(--gold); }
+    </style>
+    <link rel="stylesheet" href="/assets/css/logo-frame.css">
+</head>
+<body>
+
+    <div class="mist-bg" aria-hidden="true"></div>
+
+    <!-- ============================================================
+    HEADER
+    ============================================================ -->
+    <header id="site-header">
+        <div class="container nav-wrap">
+            <a href="/" class="logo">
+                <span class="logo-mark">
+                    <img 
+                        src="/assets/logo/dar-chakaf-logo.svg" 
+                        alt="Dar Chakaf Logo"
+                        width="34" 
+                        height="34"
+                        style="width:34px;height:34px;object-fit:contain;"
+                        onerror="this.classList.add('error'); this.style.display='none'; this.parentElement.querySelector('.fallback-text').style.display='block';"
+                    />
+                    <span class="fallback-text">D</span>
+                </span>
+                <span class="logo-text">
+                    <strong>Dar Chakaf</strong>
+                    <span>Ameublement &amp; Décoration</span>
+                </span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="/">Accueil</a>
+                <div class="nav-dropdown">
+                    <a href="#">Produits <i class="fa-solid fa-chevron-down" style="font-size:0.6rem;"></i></a>
+                    <div class="nav-dropdown-panel" id="navDropdownPanel"></div>
+                </div>
+                <a href="/galerie.html">Galerie</a>
+                <a href="/a-propos.html">À propos</a>
+                <a href="/contact.html" class="active">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="/contact.html" class="btn btn-ghost btn-sm">Demander un devis</a>
+                <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <nav class="mobile-drawer" id="mobileDrawer">
+        <a href="/">Accueil</a>
+        <div id="mobileDrawerLinks"></div>
+        <a href="/galerie.html">Galerie</a>
+        <a href="/a-propos.html">À propos</a>
+        <a href="/contact.html">Contact</a>
+    </nav>
+
+    <!-- ============================================================
+    PAGE HERO
+    ============================================================ -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="eyebrow centered">Contact</div>
+            <h1>Parlons de votre projet</h1>
+            <p id="contactSub">Notre showroom vous accueille du lundi au samedi. Sur rendez-vous ou en visite libre.</p>
+            <div class="breadcrumb">
+                <a href="/">Accueil</a> <span style="color:var(--ink-faint);">/</span> Contact
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    CONTACT — 100% API
+    ============================================================ -->
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="contact-layout">
+                <!-- Contact Info -->
+                <div class="contact-info-card reveal" id="contactInfo">
+                    <div class="contact-row">
+                        <div class="ic"><i class="fa-solid fa-location-dot"></i></div>
+                        <div><h4>Showroom</h4><p id="contactAddress">Zone Industrielle Sidi Maârouf, Casablanca, Maroc</p></div>
+                    </div>
+                    <div class="contact-row">
+                        <div class="ic"><i class="fa-solid fa-phone"></i></div>
+                        <div><h4>Téléphone</h4><p id="contactPhone"><a href="tel:+212600000000">+212 6 00 00 00 00</a></p></div>
+                    </div>
+                    <div class="contact-row">
+                        <div class="ic"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div><h4>WhatsApp</h4><p id="contactWhatsapp"><a href="https://wa.me/212600000000" data-social="whatsapp">+212 6 00 00 00 00</a></p></div>
+                    </div>
+                    <div class="contact-row">
+                        <div class="ic"><i class="fa-solid fa-envelope"></i></div>
+                        <div><h4>Email</h4><p id="contactEmail"><a href="mailto:contact@darchakaf.ma">contact@darchakaf.ma</a></p></div>
+                    </div>
+                    <div class="contact-row">
+                        <div class="ic"><i class="fa-solid fa-clock"></i></div>
+                        <div><h4>Horaires</h4><p id="contactHours">Lun – Sam : 9h00 – 19h00</p></div>
+                    </div>
+
+                    <div class="contact-socials" id="contactSocials">
+                        <a href="#" title="Facebook" data-social="facebook" style="display:none"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" title="Instagram" data-social="instagram" style="display:none"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" title="TikTok" data-social="tiktok" style="display:none"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" title="LinkedIn" data-social="linkedin" style="display:none"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/212600000000" data-social="whatsapp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+
+                    <div class="map-embed">
+                        <iframe id="mapEmbedFrame" src="https://www.google.com/maps?q=35.7642714,-5.8235096&output=embed" loading="lazy" title="Localisation Dar Chakaf"></iframe>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-card reveal reveal-delay-1">
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="fname">Nom complet</label>
+                                <input id="fname" type="text" required placeholder="Votre nom">
+                            </div>
+                            <div class="field">
+                                <label for="fphone">Téléphone</label>
+                                <input id="fphone" type="tel" required placeholder="+212 6 00 00 00 00">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="femail">Email</label>
+                            <input id="femail" type="email" placeholder="vous@exemple.com">
+                        </div>
+                        <div class="field">
+                            <label for="fsubject">Sujet</label>
+                            <select id="fsubject">
+                                <option value="Devis salon moderne">Devis salon moderne</option>
+                                <option value="Devis salon traditionnel">Devis salon traditionnel</option>
+                                <option value="Commande sur mesure">Commande sur mesure</option>
+                                <option value="Renseignement">Renseignement</option>
+                                <option value="Autre demande">Autre demande</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="fmessage">Message</label>
+                            <textarea id="fmessage" required placeholder="Décrivez votre projet..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center;" id="contactSubmitBtn">
+                            <span id="contactBtnText">Envoyer le message <i class="fa-solid fa-paper-plane"></i></span>
+                            <span id="contactBtnSpinner" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i> Envoi en cours...</span>
+                        </button>
+                        <p class="form-note">En envoyant ce formulaire, vous acceptez d'être recontacté par notre équipe.</p>
+                        <div class="form-success" id="formSuccess"><i class="fa-solid fa-circle-check"></i> Message envoyé avec succès !</div>
+                        <div class="form-error" id="formError"><i class="fa-solid fa-circle-exclamation"></i> <span id="formErrorMessage">Erreur lors de l'envoi. Veuillez réessayer.</span></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <span class="logo-mark">
+                            <img src="/assets/logo/dar-chakaf-logo.svg" alt="Dar Chakaf" width="34" height="34" style="width:34px;height:34px;object-fit:contain;" onerror="this.style.display='none'; this.parentElement.textContent='D';"/>
+                        </span>
+                        <span class="logo-text"><strong>Dar Chakaf</strong><span>Ameublement &amp; Décoration</span></span>
+                    </a>
+                    <p id="footerDescription">Fabricant marocain de mobilier haut de gamme, sur mesure, alliant tradition et modernité depuis 2009.</p>
+                    <div class="contact-socials-footer" id="footerSocials">
+                        <a href="#" title="Facebook" data-social="facebook" style="display:none"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" title="Instagram" data-social="instagram" style="display:none"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" title="TikTok" data-social="tiktok" style="display:none"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" title="LinkedIn" data-social="linkedin" style="display:none"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/212600000000" data-social="whatsapp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Produits</h5>
+                    <ul id="footerProducts">
+                        <li><a href="/produits/salons-modernes.html">Salons modernes</a></li>
+                        <li><a href="/produits/salons-traditionnels.html">Salons traditionnels</a></li>
+                        <li><a href="/produits/tables.html">Tables</a></li>
+                        <li><a href="/produits/decorations.html">Décorations</a></li>
+                        <li><a href="/produits/meubles-tv.html">Meubles TV</a></li>
+                        <li><a href="/produits/couloirs.html">Couloirs &amp; Entrées</a></li>
+                        <li><a href="/produits/tissus.html">Tissus &amp; Rideaux</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Entreprise</h5>
+                    <ul>
+                        <li><a href="/a-propos.html">À propos</a></li>
+                        <li><a href="/galerie.html">Galerie</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Horaires du showroom</h5>
+                    <ul class="footer-hours" id="footerHours">
+                        <li><span>Lun – Ven</span><span>9h00 – 19h00</span></li>
+                        <li><span>Samedi</span><span>10h00 – 18h00</span></li>
+                        <li><span>Dimanche</span><span>Fermé</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Dar Chakaf. Tous droits réservés.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Mentions légales</a>
+                    <a href="#">Politique de confidentialité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    FLOATING ACTIONS
+    ============================================================ -->
+    <div class="floating-actions">
+        <a href="https://wa.me/212600000000" data-social="whatsapp" class="fab fab-whatsapp" title="WhatsApp" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <button class="fab fab-top" id="backToTop" title="Retour en haut">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <!-- ============================================================
+    SCRIPTS — 100% API
+    ============================================================ -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            'use strict';
+
+            var token = localStorage.getItem('adminToken');
+
+            // ============================================================
+            // 1. HEADER SCROLL
+            // ============================================================
+            var header = document.getElementById('site-header');
+            var backToTop = document.getElementById('backToTop');
+
+            window.addEventListener('scroll', function() {
+                var y = window.scrollY;
+                header.classList.toggle('scrolled', y > 60);
+                backToTop.classList.toggle('show', y > 700);
+            }, { passive: true });
+
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ============================================================
+            // 2. MOBILE DRAWER
+            // ============================================================
+            var burger = document.getElementById('burgerBtn');
+            var drawer = document.getElementById('mobileDrawer');
+            var overlay = document.getElementById('drawerOverlay');
+
+            function toggleDrawer(force) {
+                var open = typeof force === 'boolean' ? force : !drawer.classList.contains('open');
+                drawer.classList.toggle('open', open);
+                overlay.classList.toggle('open', open);
+                burger.classList.toggle('open', open);
+                document.body.style.overflow = open ? 'hidden' : '';
+            }
+
+            burger.addEventListener('click', function() { toggleDrawer(); });
+            overlay.addEventListener('click', function() { toggleDrawer(false); });
+            drawer.querySelectorAll('a').forEach(function(a) {
+                a.addEventListener('click', function() { toggleDrawer(false); });
+            });
+
+            // ============================================================
+            // 3. SCROLL REVEAL
+            // ============================================================
+            var revealEls = document.querySelectorAll('.reveal');
+            var io = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            revealEls.forEach(function(el) { io.observe(el); });
+
+            // ============================================================
+            // 4. ICON MAP
+            // ============================================================
+            var iconMap = {
+                'salons-modernes': 'fa-couch',
+                'salons-traditionnels': 'fa-mosque',
+                'tables': 'fa-table',
+                'decorations': 'fa-vector-square',
+                'meubles-tv': 'fa-tv',
+                'couloirs': 'fa-door-open',
+                'tissus': 'fa-scroll'
+            };
+
+            // ============================================================
+            // 5. LOAD CATEGORIES FOR NAV + FOOTER
+            // ============================================================
+            function loadCategories() {
+                fetch('/api/categories')
+                    .then(function(r) { return r.json(); })
+                    .then(function(res) {
+                        if (!res.success || !Array.isArray(res.data)) return;
+                        var cats = res.data;
+
+                        // Nav dropdown
+                        var navDropdown = document.getElementById('navDropdownPanel');
+                        if (navDropdown) {
+                            navDropdown.innerHTML = '';
+                            cats.slice(0, 7).forEach(function(cat) {
+                                var slug = cat.slug || cat.nom.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                                var icon = cat.icone || iconMap[slug] || 'fa-cube';
+                                var a = document.createElement('a');
+                                a.href = '/produits/' + slug + '.html';
+                                a.innerHTML = '<i class="fa-solid ' + icon + '"></i> ' + cat.nom;
+                                navDropdown.appendChild(a);
+                            });
+                            var allLink = document.createElement('a');
+                            allLink.href = '/galerie.html';
+                            allLink.innerHTML = '<i class="fa-solid fa-images"></i> Toute la collection';
+                            navDropdown.appendChild(allLink);
+                        }
+
+                        // Mobile drawer
+                        var mobileLinks = document.getElementById('mobileDrawerLinks');
+                        if (mobileLinks) {
+                            mobileLinks.innerHTML = '';
+                            cats.slice(0, 7).forEach(function(cat) {
+                                var slug = cat.slug || cat.nom.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                                var a = document.createElement('a');
+                                a.className = 'sub-link';
+                                a.href = '/produits/' + slug + '.html';
+                                a.textContent = '— ' + cat.nom;
+                                mobileLinks.appendChild(a);
+                            });
+                            var allLinkMobile = document.createElement('a');
+                            allLinkMobile.className = 'sub-link';
+                            allLinkMobile.href = '/galerie.html';
+                            allLinkMobile.textContent = '— Toute la collection';
+                            mobileLinks.appendChild(allLinkMobile);
+                        }
+
+                        // Footer produits
+                        var footerProducts = document.getElementById('footerProducts');
+                        if (footerProducts) {
+                            footerProducts.innerHTML = '';
+                            cats.forEach(function(cat) {
+                                var slug = cat.slug || cat.nom.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                                var li = document.createElement('li');
+                                li.innerHTML = '<a href="/produits/' + slug + '.html">' + cat.nom + '</a>';
+                                footerProducts.appendChild(li);
+                            });
+                        }
+                    })
+                    .catch(function(e) { console.warn('Erreur chargement catégories:', e); });
+            }
+
+            loadCategories();
+
+            // ============================================================
+            // 6. LOAD SITE INFO — 100% API
+            // ============================================================
+            // Synced live from Admin > Paramètres. Every icon/button with
+            // data-social="facebook|instagram|tiktok|whatsapp" on the page gets
+            // its href updated here. If a link isn't set in admin, the icon is
+            // hidden instead of pointing nowhere ("#").
+            function applySocialLinks(info) {
+                if (!info) return;
+                var waDigits = info.whatsapp ? info.whatsapp.replace(/[^0-9]/g, '') : '';
+                // Maroc : un numéro local commence par 0 (ex: 0717178872).
+                // wa.me a besoin du format international sans le 0 (212717178872).
+                if (waDigits && waDigits.charAt(0) === '0') waDigits = '212' + waDigits.substring(1);
+                var waLink = waDigits ? ('https://wa.me/' + waDigits) : null;
+                function sync(selector, url) {
+                    document.querySelectorAll(selector).forEach(function(a) {
+                        if (url) {
+                            a.href = url;
+                            a.style.display = '';
+                        } else {
+                            a.style.display = 'none';
+                        }
+                    });
+                }
+                sync('[data-social="whatsapp"]', waLink);
+                sync('[data-social="facebook"]', info.facebook);
+                sync('[data-social="instagram"]', info.instagram);
+                sync('[data-social="tiktok"]', info.tiktok);
+                sync('[data-social="linkedin"]', info.linkedin);
+            }
+
+            function loadSiteInfo() {
+                fetch('/api/parametres')
+                    .then(function(r) { return r.json(); })
+                    .then(function(res) {
+                        if (res && res.success && res.data) {
+                            var info = res.data;
+
+                            if (info.adresse) {
+                                document.getElementById('contactAddress').textContent = info.adresse;
+                            }
+
+                            // Carte Google Maps — basée sur le lien collé dans les Paramètres,
+                            // sinon sur l'adresse, sinon on garde la carte par défaut.
+                            var mapFrame = document.getElementById('mapEmbedFrame');
+                            if (mapFrame) {
+                                var mapSource = (info.maps_link && info.maps_link.trim()) || (info.adresse && info.adresse.trim());
+                                if (mapSource) {
+                                    var embedUrl = null;
+                                    if (mapSource.indexOf('/maps/embed') !== -1 || mapSource.indexOf('output=embed') !== -1) {
+                                        // Lien "Intégrer une carte" — utilisable directement.
+                                        embedUrl = mapSource;
+                                    } else if (mapSource.indexOf('http') !== 0) {
+                                        // Simple adresse texte (pas un lien) — on construit une recherche.
+                                        embedUrl = 'https://www.google.com/maps?q=' + encodeURIComponent(mapSource) + '&output=embed';
+                                    }
+                                    // Un lien Google Maps "partagé" classique (ex: maps.app.goo.gl/...)
+                                    // ne peut pas être intégré tel quel : on ignore et on garde la carte
+                                    // par défaut plutôt que d'afficher une carte cassée.
+                                    if (embedUrl) mapFrame.src = embedUrl;
+                                }
+                            }
+                            if (info.telephone) {
+                                document.getElementById('contactPhone').innerHTML = '<a href="tel:' + info.telephone.replace(/[^0-9+]/g, '') + '">' + info.telephone + '</a>';
+                            }
+                            if (info.whatsapp) {
+                                var whatsappClean = info.whatsapp.replace(/[^0-9]/g, '');
+                                if (whatsappClean.charAt(0) === '0') whatsappClean = '212' + whatsappClean.substring(1);
+                                document.getElementById('contactWhatsapp').innerHTML = '<a href="https://wa.me/' + whatsappClean + '" data-social="whatsapp">' + info.whatsapp + '</a>';
+                            }
+                            if (info.email) {
+                                document.getElementById('contactEmail').innerHTML = '<a href="mailto:' + info.email + '">' + info.email + '</a>';
+                            }
+                            if (info.horaires) {
+                                document.getElementById('contactHours').textContent = info.horaires;
+                            }
+                            if (info.description) {
+                                document.getElementById('footerDescription').textContent = info.description;
+                                document.getElementById('contactSub').textContent = info.description || 'Notre showroom vous accueille du lundi au samedi.';
+                            }
+
+                            applySocialLinks(info);
+                        }
+                    })
+                    .catch(function() {
+                        console.warn('Erreur chargement paramètres, utilisation des valeurs par défaut');
+                    });
+            }
+
+            loadSiteInfo();
+
+            // ============================================================
+            // 7. CONTACT FORM — 100% API
+            // ============================================================
+            var contactForm = document.getElementById('contactForm');
+            var formSuccess = document.getElementById('formSuccess');
+            var formError = document.getElementById('formError');
+            var formErrorMessage = document.getElementById('formErrorMessage');
+            var submitBtn = document.getElementById('contactSubmitBtn');
+            var btnText = document.getElementById('contactBtnText');
+            var btnSpinner = document.getElementById('contactBtnSpinner');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    // Réinitialiser les messages
+                    formSuccess.classList.remove('show');
+                    formError.classList.remove('show');
+
+                    // Récupérer les valeurs
+                    var nom = document.getElementById('fname').value.trim();
+                    var telephone = document.getElementById('fphone').value.trim();
+                    var email = document.getElementById('femail').value.trim();
+                    var sujet = document.getElementById('fsubject').value;
+                    var message = document.getElementById('fmessage').value.trim();
+
+                    // Validation
+                    if (!nom || !telephone || !message) {
+                        formErrorMessage.textContent = 'Veuillez remplir tous les champs obligatoires (*).';
+                        formError.classList.add('show');
+                        return;
+                    }
+
+                    // Afficher le spinner
+                    btnText.style.display = 'none';
+                    btnSpinner.style.display = 'inline';
+                    submitBtn.disabled = true;
+
+                    // Payload
+                    var payload = {
+                        nom: nom,
+                        telephone: telephone,
+                        email: email || null,
+                        sujet: sujet,
+                        message: message
+                    };
+
+                    // Envoyer à l'API
+                    fetch('/api/messages', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(payload)
+                        })
+                        .then(function(response) {
+                            return response.json().then(function(data) {
+                                if (!response.ok || !data.success) {
+                                    throw new Error(data.message || 'Erreur lors de l\'envoi');
+                                }
+                                return data;
+                            });
+                        })
+                        .then(function(data) {
+                            // Succès
+                            formSuccess.classList.add('show');
+                            contactForm.reset();
+                            btnText.style.display = 'inline';
+                            btnSpinner.style.display = 'none';
+                            submitBtn.disabled = false;
+
+                            // Cacher le message après 5 secondes
+                            setTimeout(function() {
+                                formSuccess.classList.remove('show');
+                            }, 5000);
+                        })
+                        .catch(function(err) {
+                            // Erreur
+                            formErrorMessage.textContent = err.message || 'Erreur lors de l\'envoi. Veuillez réessayer.';
+                            formError.classList.add('show');
+                            btnText.style.display = 'inline';
+                            btnSpinner.style.display = 'none';
+                            submitBtn.disabled = false;
+
+                            setTimeout(function() {
+                                formError.classList.remove('show');
+                            }, 5000);
+                        });
+                });
+            }
+
+            console.log('🚀 Dar Chakaf — Contact (100% API, zéro fake)');
+
+        });
+    </script>
+
+    <script src="/assets/js/logo-sync.js" defer></script>
+</body>
+</html>

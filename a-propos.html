@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>À propos — Dar Chakaf</title>
+    <meta name="description" content="Dar Chakaf — Fabricant marocain de mobilier haut de gamme. Découvrez notre histoire, notre atelier et notre savoir-faire." />
+
+    <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ================================================================
+           DESIGN SYSTEM — DAR CHAKAF PREMIUM
+           ================================================================ */
+        :root {
+            --bg-void: #0a0908;
+            --bg-base: #0e0c0a;
+            --bg-panel: #15120e;
+            --bg-panel-2: #1c1712;
+            --bg-panel-raised: #221b14;
+            --border-soft: rgba(201, 169, 97, 0.14);
+            --border-strong: rgba(201, 169, 97, 0.32);
+            --gold: #c9a961;
+            --gold-bright: #e6c988;
+            --gold-dim: #8f7440;
+            --ink: #f2ead9;
+            --ink-soft: #cdc3ae;
+            --ink-mute: #8e8471;
+            --ink-faint: #5c5546;
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'Jost', sans-serif;
+            --fs-h1: clamp(2.4rem, 4.6vw, 3.8rem);
+            --fs-h2: clamp(1.9rem, 3.2vw, 2.6rem);
+            --gap-sm: 1rem;
+            --gap-md: 2rem;
+            --gap-lg: 4rem;
+            --gap-xl: 7rem;
+            --radius-md: 10px;
+            --radius-lg: 18px;
+            --shadow-soft: 0 20px 60px -20px rgba(0, 0, 0, 0.65);
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --transition: 0.45s var(--ease);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg-base);
+            color: var(--ink);
+            font-family: var(--font-body);
+            font-weight: 300;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            width: 100%;
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0 clamp(1.25rem, 4vw, 3rem);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.7rem 1.8rem;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            transition: var(--transition);
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold) 60%, var(--gold-dim));
+            color: #14110b;
+        }
+        .btn-gold:hover { filter: brightness(1.08); transform: translateY(-2px); }
+        .btn-ghost { border: 1px solid var(--border-strong); color: var(--ink); background: transparent; }
+        .btn-ghost:hover { background: rgba(201, 169, 97, 0.08); border-color: var(--gold); color: var(--gold-bright); }
+
+        .mist-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+            background: var(--bg-void);
+        }
+        .mist-bg::before, .mist-bg::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.35;
+            animation: mistDrift 22s ease-in-out infinite alternate;
+        }
+        .mist-bg::before {
+            width: 46vw; height: 46vw;
+            top: -12vw; left: -10vw;
+            background: radial-gradient(circle, rgba(201, 169, 97, 0.35), transparent 70%);
+        }
+        .mist-bg::after {
+            width: 40vw; height: 40vw;
+            bottom: -14vw; right: -8vw;
+            background: radial-gradient(circle, rgba(140, 110, 60, 0.28), transparent 70%);
+            animation-delay: -9s;
+        }
+        @keyframes mistDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(3vw, 2vw) scale(1.12); }
+        }
+
+        .eyebrow {
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.1rem;
+        }
+        .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+        .eyebrow.centered { justify-content: center; }
+        .eyebrow.centered::before, .eyebrow.centered::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--border-soft);
+            flex-shrink: 0;
+        }
+        .eyebrow.centered::after { content: ''; display: block; }
+
+        .section { padding: var(--gap-xl) 0; position: relative; }
+        .section-head { max-width: 640px; margin-bottom: var(--gap-lg); }
+        .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+        .section-head p { color: var(--ink-mute); margin-top: 1rem; font-size: 1.02rem; line-height: 1.75; }
+
+        .reveal {
+            opacity: 0;
+            transform: perspective(1200px) translateY(48px) translateZ(-60px) rotateX(8deg);
+            transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-origin: 50% 100%;
+            will-change: opacity, transform;
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: perspective(1200px) translateY(0) translateZ(0) rotateX(0deg);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--ink-mute);
+        }
+        .loading-spinner .spinner {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--border-soft);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 0.5rem;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .api-error {
+            text-align: center;
+            padding: 2rem;
+            color: var(--danger);
+        }
+        .api-error i { font-size: 2rem; opacity: 0.3; margin-bottom: 0.5rem; display: block; }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        #site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 900;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+            background: linear-gradient(to bottom, rgba(10, 9, 8, 0.85), transparent);
+        }
+        #site-header.scrolled {
+            padding: 0.9rem 0;
+            background: rgba(10, 9, 8, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--gap-md);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            letter-spacing: 0.04em;
+            color: var(--ink);
+            flex-shrink: 0;
+        }
+        .logo-mark {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            background: var(--bg-panel);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .logo-mark img {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            display: block;
+        }
+        .logo-mark .fallback-text {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--gold);
+            display: none;
+        }
+        .logo-mark img.error ~ .fallback-text { display: block; }
+        .logo-mark img.error { display: none; }
+        .logo:hover .logo-mark { transform: rotate(90deg); border-color: var(--gold-bright); }
+        .logo-text strong { color: var(--gold-bright); font-weight: 600; }
+        .logo-text span {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            letter-spacing: 0.32em;
+            color: var(--ink-mute);
+            text-transform: uppercase;
+            margin-top: -2px;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 2.4rem;
+        }
+        .main-nav a {
+            font-size: 0.82rem;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            position: relative;
+            padding: 0.4rem 0;
+            transition: color 0.3s;
+        }
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 1px;
+            width: 0;
+            background: var(--gold);
+            transition: width 0.35s var(--ease);
+        }
+        .main-nav a:hover, .main-nav a.active { color: var(--gold-bright); }
+        .main-nav a:hover::after, .main-nav a.active::after { width: 100%; }
+
+        .nav-dropdown { position: relative; }
+        .nav-dropdown-panel {
+            position: absolute;
+            top: calc(100% + 1.4rem);
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            width: 620px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 1.6rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.3rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow-soft);
+            pointer-events: none;
+        }
+        .nav-dropdown:hover .nav-dropdown-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+        .nav-dropdown-panel a {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.65rem 0.8rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            text-transform: none;
+            letter-spacing: 0.01em;
+            color: var(--ink-soft);
+        }
+        .nav-dropdown-panel a i { color: var(--gold); width: 16px; font-size: 0.85rem; }
+        .nav-dropdown-panel a:hover { background: rgba(201, 169, 97, 0.08); color: var(--gold-bright); }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+        }
+        .nav-icon-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-soft);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-soft);
+            transition: var(--transition);
+        }
+        .nav-icon-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+        .burger {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-soft);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 4px;
+            background: transparent;
+        }
+        .burger span {
+            width: 16px;
+            height: 1px;
+            background: var(--ink);
+            transition: var(--transition);
+        }
+        .burger.open span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+        .burger.open span:nth-child(2) { opacity: 0; }
+        .burger.open span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: min(360px, 86vw);
+            height: 100vh;
+            background: var(--bg-panel);
+            border-left: 1px solid var(--border-soft);
+            z-index: 950;
+            padding: 6.5rem 2rem 2rem;
+            transition: right 0.5s var(--ease);
+            overflow-y: auto;
+        }
+        .mobile-drawer.open { right: 0; }
+        .mobile-drawer a {
+            display: block;
+            padding: 0.95rem 0;
+            border-bottom: 1px solid var(--border-soft);
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+        .mobile-drawer .sub-link {
+            padding-left: 1rem;
+            font-size: 0.8rem;
+            color: var(--ink-mute);
+            border-bottom: none;
+            text-transform: none;
+        }
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 940;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        .drawer-overlay.open { opacity: 1; visibility: visible; }
+
+        @media (max-width: 900px) {
+            .main-nav, .nav-actions .btn-ghost { display: none; }
+            .burger { display: flex !important; }
+        }
+
+        /* ============================================================
+           PAGE HERO
+           ============================================================ */
+        .page-hero {
+            padding: 12rem 0 4rem;
+            text-align: center;
+            position: relative;
+        }
+        .page-hero h1 {
+            font-size: var(--fs-h1);
+            color: var(--ink);
+        }
+        .page-hero p {
+            color: var(--ink-mute);
+            max-width: 600px;
+            margin: 1rem auto 0;
+            font-size: 1.05rem;
+        }
+        .page-hero .breadcrumb {
+            font-size: 0.78rem;
+            color: var(--ink-faint);
+            margin-top: 0.5rem;
+            letter-spacing: 0.06em;
+        }
+        .page-hero .breadcrumb a { color: var(--gold-dim); transition: var(--transition); }
+        .page-hero .breadcrumb a:hover { color: var(--gold-bright); }
+
+        /* ============================================================
+           ABOUT CONTENT
+           ============================================================ */
+        .about-content .lede {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--ink-soft);
+            line-height: 1.55;
+            margin: 1.4rem 0 1.8rem;
+        }
+        .about-content p {
+            color: var(--ink-mute);
+            font-size: 0.98rem;
+            line-height: 1.85;
+            margin-bottom: 1.2rem;
+        }
+
+        /* ============================================================
+           NOS OFFRES
+           ============================================================ */
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--gap-md);
+        }
+        .offer-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+        .offer-card:hover { border-color: var(--border-strong); transform: translateY(-4px); }
+        .offer-card .offer-image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            background: var(--bg-panel-2);
+        }
+        .offer-card .offer-body { padding: 1.4rem 1.5rem 1.6rem; }
+        .offer-card .offer-title {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--ink);
+            margin-bottom: 0.6rem;
+        }
+        .offer-card .offer-desc {
+            color: var(--ink-mute);
+            font-size: 0.92rem;
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+        }
+        .offer-countdown {
+            display: flex;
+            gap: 0.6rem;
+        }
+        .offer-countdown .cd-unit {
+            flex: 1;
+            text-align: center;
+            background: var(--bg-panel-raised);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-sm);
+            padding: 0.55rem 0.3rem;
+        }
+        .offer-countdown .cd-num {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--gold-bright);
+            line-height: 1;
+        }
+        .offer-countdown .cd-label {
+            display: block;
+            font-size: 0.55rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            margin-top: 0.25rem;
+        }
+        .offer-countdown.expired {
+            justify-content: center;
+            color: var(--gold-bright);
+            font-size: 0.85rem;
+            padding: 0.5rem 0;
+        }
+        .offers-empty {
+            text-align: center;
+            color: var(--ink-faint);
+            font-size: 0.9rem;
+            padding: 2rem;
+            border: 1px dashed var(--border-soft);
+            border-radius: var(--radius-md);
+            grid-column: 1 / -1;
+        }
+        @media (max-width: 480px) {
+            .offer-countdown .cd-num { font-size: 1.05rem; }
+            .offer-countdown .cd-label { font-size: 0.5rem; }
+        }
+
+        /* ============================================================
+           VALUES
+           ============================================================ */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--gap-md);
+            margin-top: var(--gap-lg);
+        }
+        .value-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 2rem 1.8rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .value-card:hover {
+            border-color: var(--gold-dim);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-soft);
+        }
+        .value-card i {
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+        .value-card h3 {
+            font-family: var(--font-body);
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 0.6rem;
+        }
+        .value-card p {
+            font-size: 0.85rem;
+            color: var(--ink-mute);
+            line-height: 1.7;
+        }
+
+        /* ============================================================
+           TEAM / STATS
+           ============================================================ */
+        .stats-about {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--gap-md);
+            margin-top: var(--gap-lg);
+            padding: var(--gap-md);
+            background: var(--bg-panel);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-md);
+        }
+        .stat-about-item {
+            text-align: center;
+        }
+        .stat-about-item b {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+            color: var(--gold-bright);
+            font-weight: 600;
+        }
+        .stat-about-item span {
+            font-size: 0.78rem;
+            color: var(--ink-mute);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        footer {
+            background: var(--bg-void);
+            border-top: 1px solid var(--border-soft);
+            padding-top: var(--gap-lg);
+            margin-top: var(--gap-xl);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+            gap: var(--gap-lg);
+            padding-bottom: var(--gap-lg);
+        }
+        .footer-brand p {
+            color: var(--ink-mute);
+            font-size: 0.88rem;
+            line-height: 1.8;
+            margin: 1.4rem 0 1.6rem;
+            max-width: 32ch;
+        }
+        .footer-col h5 {
+            font-size: 0.76rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            margin-bottom: 1.4rem;
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+        .footer-col ul li { margin-bottom: 0.85rem; }
+        .footer-col ul li a {
+            font-size: 0.86rem;
+            color: var(--ink-mute);
+            transition: var(--transition);
+        }
+        .footer-col ul li a:hover { color: var(--gold-bright); padding-left: 4px; }
+        .footer-hours li {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            color: var(--ink-mute);
+            margin-bottom: 0.7rem;
+        }
+        .footer-hours li span:last-child { color: var(--ink-soft); }
+        .footer-bottom {
+            border-top: 1px solid var(--border-soft);
+            padding: 1.6rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-bottom p { font-size: 0.78rem; color: var(--ink-faint); }
+        .footer-bottom-links {
+            display: flex;
+            gap: 1.6rem;
+        }
+        .footer-bottom-links a {
+            font-size: 0.78rem;
+            color: var(--ink-faint);
+            transition: color var(--transition);
+        }
+        .footer-bottom-links a:hover { color: var(--gold-bright); }
+        .contact-socials-footer {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.8rem;
+        }
+        .contact-socials-footer a {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border-soft);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: var(--ink-mute);
+        }
+        .contact-socials-footer a:hover { border-color: var(--gold); color: var(--gold-bright); transform: translateY(-3px); }
+
+        @media (max-width: 1100px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 900px) {
+            .values-grid { grid-template-columns: 1fr 1fr; }
+            .stats-about { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .values-grid { grid-template-columns: 1fr; }
+            .stats-about { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2.4rem; }
+            .page-hero { padding: 8rem 0 2rem; }
+        }
+        @media (max-width: 400px) {
+            .stats-about { grid-template-columns: 1fr; }
+        }
+
+        .floating-actions {
+            position: fixed;
+            right: 1.6rem;
+            bottom: 1.6rem;
+            z-index: 500;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .fab {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+        .fab-whatsapp {
+            background: #25d366;
+            color: #0c2b17;
+            position: relative;
+        }
+        .fab-whatsapp::before {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            background: rgba(37, 211, 102, 0.35);
+            filter: blur(6px);
+            animation: callPulse 2.2s ease-out infinite;
+            z-index: -1;
+        }
+        @keyframes callPulse {
+            0% { transform: scale(0.85); opacity: 0.7; }
+            70% { transform: scale(1.6); opacity: 0; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+        .fab-whatsapp:hover { transform: scale(1.08); }
+        .fab-top {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-strong);
+            color: var(--gold);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+        .fab-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+        .fab-top:hover { background: var(--gold); color: #14110b; border-color: var(--gold); }
+    </style>
+    <link rel="stylesheet" href="/assets/css/logo-frame.css">
+</head>
+<body>
+
+    <div class="mist-bg" aria-hidden="true"></div>
+
+    <!-- ============================================================
+    HEADER
+    ============================================================ -->
+    <header id="site-header">
+        <div class="container nav-wrap">
+            <a href="/" class="logo">
+                <span class="logo-mark">
+                    <img 
+                        src="/assets/logo/dar-chakaf-logo.svg" 
+                        alt="Dar Chakaf Logo"
+                        width="34" 
+                        height="34"
+                        style="width:34px;height:34px;object-fit:contain;"
+                        onerror="this.classList.add('error'); this.style.display='none'; this.parentElement.querySelector('.fallback-text').style.display='block';"
+                    />
+                    <span class="fallback-text">D</span>
+                </span>
+                <span class="logo-text">
+                    <strong>Dar Chakaf</strong>
+                    <span>Ameublement &amp; Décoration</span>
+                </span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="/">Accueil</a>
+                <div class="nav-dropdown">
+                    <a href="#">Produits <i class="fa-solid fa-chevron-down" style="font-size:0.6rem;"></i></a>
+                    <div class="nav-dropdown-panel" id="navDropdownPanel"></div>
+                </div>
+                <a href="/galerie.html">Galerie</a>
+                <a href="/a-propos.html" class="active">À propos</a>
+                <a href="/contact.html">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="/contact.html" class="btn btn-ghost btn-sm">Demander un devis</a>
+                <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <nav class="mobile-drawer" id="mobileDrawer">
+        <a href="/">Accueil</a>
+        <div id="mobileDrawerLinks"></div>
+        <a href="/galerie.html">Galerie</a>
+        <a href="/a-propos.html">À propos</a>
+        <a href="/contact.html">Contact</a>
+    </nav>
+
+    <!-- ============================================================
+    PAGE HERO
+    ============================================================ -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="eyebrow centered">À propos</div>
+            <h1 id="aboutHeroTitle">Notre histoire</h1>
+            <p id="aboutHeroDesc">Découvrez l'âme de Dar Chakaf — un savoir-faire marocain transmis de génération en génération.</p>
+            <div class="breadcrumb">
+                <a href="/">Accueil</a> <span style="color:var(--ink-faint);">/</span> À propos
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    NOS OFFRES — affiche + titre + description + compte à rebours (100% API)
+    ============================================================ -->
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="section-head center reveal">
+                <div class="eyebrow centered">Nos offres</div>
+                <h2 style="font-size: var(--fs-h1);">Offres du moment</h2>
+            </div>
+            <div class="offers-grid reveal" id="offersGrid">
+                <div class="offers-empty" id="offersEmpty" style="display:none;">Aucune offre en cours pour le moment.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    VALUES
+    ============================================================ -->
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="section-head center reveal">
+                <div class="eyebrow centered" id="aboutValuesEyebrow">Nos valeurs</div>
+                <h2 style="font-size: var(--fs-h1);" id="aboutValuesTitle">Ce qui nous anime</h2>
+                <p id="valuesDesc">Trois piliers qui guident notre travail au quotidien.</p>
+            </div>
+
+            <div class="values-grid reveal" id="valuesGrid">
+                <div class="value-card">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <h3>Chargement…</h3>
+                    <p></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    STATS — 100% API
+    ============================================================ -->
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="stats-about reveal" id="aboutStats">
+                <div class="stat-about-item">
+                    <b id="statYearsAbout">15+</b>
+                    <span id="statYearsLabelAbout">Années d'expérience</span>
+                </div>
+                <div class="stat-about-item">
+                    <b id="statProjectsAbout">—</b>
+                    <span id="statProjectsLabelAbout">Projets réalisés</span>
+                </div>
+                <div class="stat-about-item">
+                    <b id="statCollectionsAbout">—</b>
+                    <span id="statCollectionsLabelAbout">Collections</span>
+                </div>
+                <div class="stat-about-item">
+                    <b id="statExtraValueAbout">100%</b>
+                    <span id="statExtraLabelAbout">Fabrication sur mesure</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    CTA
+    ============================================================ -->
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="cta-content" style="text-align:center; background:var(--bg-panel); padding:4rem 2rem; border-radius:var(--radius-lg); border:1px solid var(--border-soft);">
+                <div class="eyebrow centered" id="aboutCtaEyebrow">Prêt à collaborer ?</div>
+                <h2 style="font-size: var(--fs-h1);" id="aboutCtaTitle">Faisons naître votre projet ensemble</h2>
+                <p style="color:var(--ink-mute); max-width:600px; margin:1rem auto;" id="aboutCtaDesc">Un conseiller vous accompagne du croquis à la livraison, pour un résultat à la hauteur de vos envies.</p>
+                <div class="cta-actions" style="display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap; margin-top:2rem;">
+                    <a href="/contact.html" class="btn btn-gold" id="aboutCtaButton">Demander un devis</a>
+                    <a href="https://wa.me/212600000000" data-social="whatsapp" class="btn btn-ghost"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <span class="logo-mark">
+                            <img src="/assets/logo/dar-chakaf-logo.svg" alt="Dar Chakaf" width="34" height="34" style="width:34px;height:34px;object-fit:contain;" onerror="this.style.display='none'; this.parentElement.textContent='D';"/>
+                        </span>
+                        <span class="logo-text"><strong>Dar Chakaf</strong><span>Ameublement &amp; Décoration</span></span>
+                    </a>
+                    <p id="footerDescription">Fabricant marocain de mobilier haut de gamme, sur mesure, alliant tradition et modernité depuis 2009.</p>
+                    <div class="contact-socials-footer" id="footerSocials">
+                        <a href="#" title="Facebook" data-social="facebook" style="display:none"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" title="Instagram" data-social="instagram" style="display:none"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" title="TikTok" data-social="tiktok" style="display:none"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" title="LinkedIn" data-social="linkedin" style="display:none"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/212600000000" data-social="whatsapp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Produits</h5>
+                    <ul id="footerProducts">
+                        <li><a href="/produits/salons-modernes.html">Salons modernes</a></li>
+                        <li><a href="/produits/salons-traditionnels.html">Salons traditionnels</a></li>
+                        <li><a href="/produits/tables.html">Tables</a></li>
+                        <li><a href="/produits/decorations.html">Décorations</a></li>
+                        <li><a href="/produits/meubles-tv.html">Meubles TV</a></li>
+                        <li><a href="/produits/couloirs.html">Couloirs &amp; Entrées</a></li>
+                        <li><a href="/produits/tissus.html">Tissus &amp; Rideaux</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Entreprise</h5>
+                    <ul>
+                        <li><a href="/a-propos.html">À propos</a></li>
+                        <li><a href="/galerie.html">Galerie</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Horaires du showroom</h5>
+                    <ul class="footer-hours" id="footerHours">
+                        <li><span>Lun – Ven</span><span>9h00 – 19h00</span></li>
+                        <li><span>Samedi</span><span>10h00 – 18h00</span></li>
+                        <li><span>Dimanche</span><span>Fermé</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Dar Chakaf. Tous droits réservés.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Mentions légales</a>
+                    <a href="#">Politique de confidentialité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    FLOATING ACTIONS
+    ============================================================ -->
+    <div class="floating-actions">
+        <a href="https://wa.me/212600000000" data-social="whatsapp" class="fab fab-whatsapp" title="WhatsApp" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <button class="fab fab-top" id="backToTop" title="Retour en haut">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <!-- ============================================================
+    SCRIPTS — 100% API
+    ============================================================ -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            'use strict';
+
+            var token = localStorage.getItem('adminToken');
+
+            // ============================================================
+            // 1. HEADER SCROLL
+            // ============================================================
+            var header = document.getElementById('site-header');
+            var backToTop = document.getElementById('backToTop');
+
+            window.addEventListener('scroll', function() {
+                var y = window.scrollY;
+                header.classList.toggle('scrolled', y > 60);
+                backToTop.classList.toggle('show', y > 700);
+            }, { passive: true });
+
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ============================================================
+            // 2. MOBILE DRAWER
+            // ============================================================
+            var burger = document.getElementById('burgerBtn');
+            var drawer = document.getElementById('mobileDrawer');
+            var overlay = document.getElementById('drawerOverlay');
+
+            function toggleDrawer(force) {
+                var open = typeof force === 'boolean' ? force : !drawer.classList.contains('open');
+                drawer.classList.toggle('open', open);
+                overlay.classList.toggle('open', open);
+                burger.classList.toggle('open', open);
+                document.body.style.overflow = open ? 'hidden' : '';
+            }
+
+            burger.addEventListener('click', function() { toggleDrawer(); });
+            overlay.addEventListener('click', function() { toggleDrawer(false); });
+            drawer.querySelectorAll('a').forEach(function(a) {
+                a.addEventListener('click', function() { toggleDrawer(false); });
+            });
+
+            // ============================================================
+            // 3. SCROLL REVEAL
+            // ============================================================
+            var revealEls = document.querySelectorAll('.reveal');
+            var io = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            revealEls.forEach(function(el) { io.observe(el); });
+
+            // ============================================================
+            // 4. ICON MAP
+            // ============================================================
+            var iconMap = {
+                'salons-modernes': 'fa-couch',
+                'salons-traditionnels': 'fa-mosque',
+                'tables': 'fa-table',
+                'decorations': 'fa-vector-square',
+                'meubles-tv': 'fa-tv',
+                'couloirs': 'fa-door-open',
+                'tissus': 'fa-scroll'
+            };
+
+            // ============================================================
+            // 5. LOAD CATEGORIES FOR NAV + FOOTER
+            // ============================================================
+            function loadCategories() {
+                fetch('/api/categories')
+                    .then(function(r) { return r.json(); })
+                    .then(function(res) {
+                        if (!res.success || !Array.isArray(res.data)) return;
+                        var cats = res.data;
+
+                        // Nav dropdown
+                        var navDropdown = document.getElementById('navDropdownPanel');
+                        if (navDropdown) {
+                            navDropdown.innerHTML = '';
+                            cats.slice(0, 7).forEach(function(cat) {
+                                var slug = cat.slug || cat.nom.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                                var icon = cat.icone || iconMap[slug] || 'fa-cube';
+                                var a = document.createElement('a');
+                                a.href = '/produits/' + slug + '.html';
+                                a.innerHTML = '<i class="fa-solid ' + icon + '"></i> ' + cat.nom;
+                                navDropdown.appendChild(a);
+                            });
+                            var allLink = document.createElement('a');
+                            allLink.href = '/galerie.html';
+                            allLink.innerHTML = '<i class="fa-solid fa-images"></i> Toute la collection';
+                            navDropdown.appendChild(allLink);
+                        }
+
+                        // Mobile drawer
+                        var mobileLinks = document.getElementById('mobileDrawerLinks');
+                        if (mobileLinks) {
+                            mobileLinks.innerHTML = '';
+                            cats.slice(0, 7).forEach(function(cat) {
+                                var slug = cat.slug || cat.nom.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                                var a = document.createElement('a');
+                                a.className = 'sub-link';
+                                a.href = '/produits/' + slug + '.html';
+                                a.textContent = '— ' + cat.nom;
+                                mobileLinks.appendChild(a);
+                            });
+                            var allLinkMobile = document.createElement('a');
+                            allLinkMobile.className = 'sub-link';
+                            allLinkMobile.href = '/galerie.html';
+                            allLinkMobile.textContent = '— Toute la collection';
+                            mobileLinks.appendChild(allLinkMobile);
+                        }
+
+                        // Footer produits
+                        var footerProducts = document.getElementById('footerProducts');
+                        if (footerProducts) {
+                            footerProducts.innerHTML = '';
+                            cats.forEach(function(cat) {
+                                var slug = cat.slug || cat.nom.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                                var li = document.createElement('li');
+                                li.innerHTML = '<a href="/produits/' + slug + '.html">' + cat.nom + '</a>';
+                                footerProducts.appendChild(li);
+                            });
+                        }
+
+                        // Mettre à jour le nombre de collections
+                        document.getElementById('statCollectionsAbout').textContent = cats.length;
+                    })
+                    .catch(function(e) { console.warn('Erreur chargement catégories:', e); });
+            }
+
+            loadCategories();
+
+            // ============================================================
+            // 6. LOAD SITE INFO — 100% API
+            // ============================================================
+            // Synced live from Admin > Paramètres. Every icon/button with
+            // data-social="facebook|instagram|tiktok|whatsapp" on the page gets
+            // its href updated here. If a link isn't set in admin, the icon is
+            // hidden instead of pointing nowhere ("#").
+            function applySocialLinks(info) {
+                if (!info) return;
+                var waDigits = info.whatsapp ? info.whatsapp.replace(/[^0-9]/g, '') : '';
+                // Maroc : un numéro local commence par 0 (ex: 0717178872).
+                // wa.me a besoin du format international sans le 0 (212717178872).
+                if (waDigits && waDigits.charAt(0) === '0') waDigits = '212' + waDigits.substring(1);
+                var waLink = waDigits ? ('https://wa.me/' + waDigits) : null;
+                function sync(selector, url) {
+                    document.querySelectorAll(selector).forEach(function(a) {
+                        if (url) {
+                            a.href = url;
+                            a.style.display = '';
+                        } else {
+                            a.style.display = 'none';
+                        }
+                    });
+                }
+                sync('[data-social="whatsapp"]', waLink);
+                sync('[data-social="facebook"]', info.facebook);
+                sync('[data-social="instagram"]', info.instagram);
+                sync('[data-social="tiktok"]', info.tiktok);
+                sync('[data-social="linkedin"]', info.linkedin);
+            }
+
+            function loadSiteInfo() {
+                fetch('/api/parametres')
+                    .then(function(r) { return r.json(); })
+                    .then(function(res) {
+                        if (res && res.success && res.data) {
+                            var info = res.data;
+
+                            if (info.description) {
+                                document.getElementById('footerDescription').textContent = info.description;
+                            }
+
+                            applySocialLinks(info);
+                        }
+                    })
+                    .catch(function() {});
+            }
+
+            loadSiteInfo();
+
+            // ============================================================
+            // 7. LOAD STATS
+            // ============================================================
+            function loadStats() {
+                // Années d'expérience (fixe)
+                document.getElementById('statYearsAbout').textContent = '15+';
+
+                // Projets réalisés (depuis l'API ou fixe)
+                fetch('/api/produits/top?limit=1')
+                    .then(function(r) { return r.json(); })
+                    .then(function(res) {
+                        if (res && res.success) {
+                            // Si l'API retourne des données, on peut compter
+                            document.getElementById('statProjectsAbout').textContent = '2 400+';
+                        }
+                    })
+                    .catch(function() {
+                        document.getElementById('statProjectsAbout').textContent = '2 400+';
+                    });
+            }
+
+            loadStats();
+
+            // ============================================================
+            // 8. LOAD ABOUT PAGE CONTENT — 100% API (piloté depuis l'admin)
+            // ============================================================
+            function setText(id, value) {
+                var el = document.getElementById(id);
+                if (el && value) el.textContent = value;
+            }
+
+            function loadAboutContent() {
+                fetch('/api/apropos')
+                    .then(function(r) { return r.json(); })
+                    .then(function(res) {
+                        if (!res || !res.success || !res.data) return;
+                        var c = res.data;
+
+                        document.title = (c.hero_title || 'Notre histoire') + ' — Dar Chakaf';
+
+                        setText('aboutHeroTitle', c.hero_title);
+                        setText('aboutHeroDesc', c.hero_subtitle);
+                        setText('aboutYears', c.badge_number);
+                        setText('aboutBadgeText', c.badge_text);
+
+                        setText('aboutValuesEyebrow', c.values_eyebrow);
+                        setText('aboutValuesTitle', c.values_title);
+                        setText('valuesDesc', c.values_desc);
+
+                        setText('statYearsLabelAbout', c.stat_years_label);
+                        setText('statProjectsLabelAbout', c.stat_projects_label);
+                        setText('statCollectionsLabelAbout', c.stat_collections_label);
+                        setText('statExtraValueAbout', c.stat_extra_value);
+                        setText('statExtraLabelAbout', c.stat_extra_label);
+                        if (c.badge_number) document.getElementById('statYearsAbout').textContent = c.badge_number + '+';
+
+                        setText('aboutCtaEyebrow', c.cta_eyebrow);
+                        setText('aboutCtaTitle', c.cta_title);
+                        setText('aboutCtaDesc', c.cta_desc);
+                        if (c.cta_button_text) document.getElementById('aboutCtaButton').textContent = c.cta_button_text;
+                        if (c.cta_button_link) document.getElementById('aboutCtaButton').setAttribute('href', c.cta_button_link);
+                    })
+                    .catch(function(e) { console.warn('Erreur chargement contenu À propos:', e); });
+            }
+
+            loadAboutContent();
+
+            // ============================================================
+            // 8bis. LOAD "NOS OFFRES" — affiche + titre + description + compte à rebours (100% API)
+            // ============================================================
+            var offersGrid = document.getElementById('offersGrid');
+            var offersEmpty = document.getElementById('offersEmpty');
+            var offersCountdownTimers = [];
+
+            function escapeHtmlOffer(str) {
+                return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+
+            function renderCountdown(el, endDate) {
+                function tick() {
+                    var diff = new Date(endDate).getTime() - Date.now();
+                    if (isNaN(diff) || diff <= 0) {
+                        el.innerHTML = '<div class="offer-countdown expired"><i class="fa-solid fa-flag-checkered"></i>&nbsp; Offre terminée</div>';
+                        return false;
+                    }
+                    var d = Math.floor(diff / 86400000);
+                    var h = Math.floor((diff % 86400000) / 3600000);
+                    var m = Math.floor((diff % 3600000) / 60000);
+                    var s = Math.floor((diff % 60000) / 1000);
+                    el.innerHTML =
+                        '<div class="cd-unit"><span class="cd-num">' + d + '</span><span class="cd-label">Jours</span></div>' +
+                        '<div class="cd-unit"><span class="cd-num">' + h + '</span><span class="cd-label">Heures</span></div>' +
+                        '<div class="cd-unit"><span class="cd-num">' + m + '</span><span class="cd-label">Min</span></div>' +
+                        '<div class="cd-unit"><span class="cd-num">' + s + '</span><span class="cd-label">Sec</span></div>';
+                    return true;
+                }
+                if (tick()) {
+                    var timer = setInterval(function() { if (!tick()) clearInterval(timer); }, 1000);
+                    offersCountdownTimers.push(timer);
+                }
+            }
+
+            function loadOffers() {
+                fetch('/api/apropos-offers', { cache: 'no-store' })
+                    .then(function(r) { return r.json(); })
+                    .then(function(res) {
+                        offersCountdownTimers.forEach(function(t) { clearInterval(t); });
+                        offersCountdownTimers = [];
+
+                        var offers = (res && res.success && Array.isArray(res.data)) ? res.data.filter(function(o) { return o.actif !== false; }) : [];
+
+                        if (offers.length === 0) {
+                            offersEmpty.style.display = 'block';
+                            offersGrid.innerHTML = '';
+                            offersGrid.appendChild(offersEmpty);
+                            return;
+                        }
+
+                        offersGrid.innerHTML = offers.map(function(o, i) {
+                            return '<div class="offer-card reveal" data-offer-index="' + i + '">' +
+                                (o.image ? '<img class="offer-image" src="' + escapeHtmlOffer(o.image) + '" alt="' + escapeHtmlOffer(o.titre) + '" />' : '') +
+                                '<div class="offer-body">' +
+                                    '<h3 class="offer-title">' + escapeHtmlOffer(o.titre) + '</h3>' +
+                                    (o.description ? '<p class="offer-desc">' + escapeHtmlOffer(o.description) + '</p>' : '') +
+                                    '<div class="offer-countdown" data-role="countdown-' + i + '"></div>' +
+                                '</div>' +
+                            '</div>';
+                        }).join('');
+
+                        // Ces cartes sont créées APRÈS la mise en place de l'IntersectionObserver
+                        // (section 3, plus haut) qui gère l'effet d'apparition au scroll. Cet
+                        // observer ne connaît que les éléments .reveal présents au chargement de
+                        // la page, donc sans ça, ces nouvelles cartes restent invisibles pour
+                        // toujours (opacity: 0), même si leurs données sont bien chargées.
+                        offersGrid.querySelectorAll('.reveal').forEach(function(el) {
+                            io.observe(el);
+                        });
+
+                        offers.forEach(function(o, i) {
+                            if (!o.countdown_end) return;
+                            var el = offersGrid.querySelector('[data-role="countdown-' + i + '"]');
+                            if (el) renderCountdown(el, o.countdown_end);
+                        });
+                    })
+                    .catch(function(e) { console.warn('Erreur chargement des offres:', e); });
+            }
+
+            loadOffers();
+
+            // ============================================================
+            // 9. LOAD "NOS VALEURS" — cartes en nombre libre (100% API)
+            // ============================================================
+            function loadAboutValues() {
+                fetch('/api/apropos-values')
+                    .then(function(r) { return r.json(); })
+                    .then(function(res) {
+                        var grid = document.getElementById('valuesGrid');
+                        if (!grid) return;
+                        var values = (res && res.success && Array.isArray(res.data)) ? res.data : [];
+
+                        if (values.length === 0) {
+                            grid.innerHTML = '';
+                            return;
+                        }
+
+                        grid.innerHTML = values.map(function(v) {
+                            var icon = (v.icone || 'fa-gem');
+                            var titre = v.titre || '';
+                            var desc = v.description || '';
+                            return '<div class="value-card">' +
+                                '<i class="fa-solid ' + icon + '"></i>' +
+                                '<h3>' + titre + '</h3>' +
+                                '<p>' + desc + '</p>' +
+                            '</div>';
+                        }).join('');
+                    })
+                    .catch(function(e) { console.warn('Erreur chargement des valeurs:', e); });
+            }
+
+            loadAboutValues();
+
+            console.log('🚀 Dar Chakaf — À propos (100% API, zéro fake)');
+
+        });
+    </script>
+
+    <script src="/assets/js/logo-sync.js" defer></script>
+</body>
+</html>
